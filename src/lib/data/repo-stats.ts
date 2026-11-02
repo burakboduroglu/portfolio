@@ -28,19 +28,19 @@ export const repoStats: Partial<Record<AppId, { stars: number; forks: number }>>
     "forks": 0
   },
   "nors": {
-    "stars": 1,
+    "stars": 2,
     "forks": 0
   },
   "macshelf": {
-    "stars": 1,
+    "stars": 2,
     "forks": 0
   },
   "penote": {
-    "stars": 29,
+    "stars": 30,
     "forks": 2
   },
   "portfolio": {
-    "stars": 1,
+    "stars": 2,
     "forks": 0
   }
 }

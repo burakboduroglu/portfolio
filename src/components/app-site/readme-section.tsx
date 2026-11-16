@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import readmeManifest from '../../lib/data/readme-manifest'
 import { useLocale, useT } from '../../lib/i18n'
 import type { Locale } from '../../lib/i18n'
@@ -21,6 +21,7 @@ function ReadmeSection({ app }: { app: AppCard }) {
   const translations = readmeManifest[app.id]
   const [document, setDocument] = useState<ReadmeDocument | null>(null)
   const [failed, setFailed] = useState(false)
+  const readmeRef = useRef<HTMLDivElement | null>(null)
 
   useEffect(() => {
     if (!translations) {
@@ -49,6 +50,30 @@ function ReadmeSection({ app }: { app: AppCard }) {
     }
   }, [app.id, locale, translations])
 
+  // Wide GFM tables and code blocks scroll horizontally; make the ones that
+  // actually overflow reachable by keyboard. Runs only in the browser, so
+  // prerender is unaffected.
+  useEffect(() => {
+    const container = readmeRef.current
+    if (!container) {
+      return
+    }
+
+    const markScrollable = () => {
+      container.querySelectorAll<HTMLElement>('table, pre').forEach((element) => {
+        if (element.scrollWidth > element.clientWidth + 1) {
+          element.tabIndex = 0
+        } else {
+          element.removeAttribute('tabindex')
+        }
+      })
+    }
+
+    markScrollable()
+    window.addEventListener('resize', markScrollable)
+    return () => window.removeEventListener('resize', markScrollable)
+  }, [document])
+
   if (!translations) {
     return null
   }
@@ -57,7 +82,7 @@ function ReadmeSection({ app }: { app: AppCard }) {
     <section className='project-section project-readme-section'>
       <div className='project-readme-head'>
         <h2>{t.apps.documentation}</h2>
-        {app.repo ? (
+        {app.repo && !app.repoPrivate ? (
           <ExternalLink className='project-readme-source' href={app.repo}>
             <BrandIcon name='github' />
             <span>{t.apps.viewOnGitHub}</span>
@@ -75,7 +100,11 @@ function ReadmeSection({ app }: { app: AppCard }) {
               <span>{t.apps.readmeFallback}</span>
             </p>
           ) : null}
-          <div className='project-readme' dangerouslySetInnerHTML={{ __html: document.html }} />
+          <div
+            className='project-readme'
+            ref={readmeRef}
+            dangerouslySetInnerHTML={{ __html: document.html }}
+          />
         </>
       ) : null}
     </section>

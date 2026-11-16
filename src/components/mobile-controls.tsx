@@ -159,7 +159,7 @@ function MobileControls() {
             className='mobile-control'
             aria-haspopup='dialog'
             aria-expanded={panel === 'theme'}
-            aria-controls='mobile-sheet'
+            aria-controls={panel === 'theme' ? 'mobile-sheet' : undefined}
             onClick={(e) => openPanel('theme', e.currentTarget)}>
             <span className='mobile-control-icon' aria-hidden='true'>
               {dark ? <IconMoon size={24} /> : <IconSun size={24} />}
@@ -179,7 +179,7 @@ function MobileControls() {
             className='mobile-control'
             aria-haspopup='dialog'
             aria-expanded={panel === 'language'}
-            aria-controls='mobile-sheet'
+            aria-controls={panel === 'language' ? 'mobile-sheet' : undefined}
             onClick={(e) => openPanel('language', e.currentTarget)}>
             <span className='mobile-control-icon is-code' aria-hidden='true'>
               {locale.toUpperCase()}

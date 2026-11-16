@@ -22,6 +22,12 @@ export type AppMeta = {
   title: string
   link: string
   repo?: string
+  /**
+   * Repo is a content source, not a public destination: `bun run readmes` may
+   * read it with a token, but the site must not link to it (visitors get a 404)
+   * or show its star counts.
+   */
+  repoPrivate?: boolean
   icon: string
   logoUrl?: string
   logoFit?: 'square' | 'wide'

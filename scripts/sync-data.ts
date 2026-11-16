@@ -62,7 +62,7 @@ async function syncStats(): Promise<number> {
   const stats: Partial<Record<AppId, Stats>> = {}
 
   for (const app of apps) {
-    if (!app.repo) continue
+    if (!app.repo || app.repoPrivate) continue
     const parsed = parseRepo(app.repo)
     if (!parsed) continue
 

@@ -74,8 +74,9 @@ function AppDetail({ app }: { app: AppCard }) {
   const t = useT()
   const stars = countOf(app.stars)
   const forks = countOf(app.forks)
-  // Show GitHub when `repo` is set and differs from the primary Get link
-  const hasSeparateRepo = Boolean(app.repo) && app.repo !== app.link
+  // Show GitHub when `repo` is public and differs from the primary Get link
+  const hasSeparateRepo =
+    Boolean(app.repo) && !app.repoPrivate && app.repo !== app.link
 
   return (
     <article className='project-detail' aria-label={t.apps.detailAria(app.title)}>

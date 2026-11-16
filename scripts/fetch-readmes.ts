@@ -165,7 +165,19 @@ function slugify(text: string): string {
     .replace(/^-+|-+$/g, '')
 }
 
-function render(markdown: string, repo: Repo): string {
+/**
+ * A private repo has no public GitHub pages, so links a README makes to its own
+ * files (LICENSE, docs/, …) would 404 for visitors. Unwrap them to plain text
+ * and keep the label the README gave them.
+ */
+function stripPrivateRepoLinks(html: string, repo: Repo): string {
+  const base = `https://github.com/${repo.owner}/${repo.name}`
+    .replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  const link = new RegExp(`<a\\b[^>]*href="${base}[^"]*"[^>]*>([\\s\\S]*?)</a>`, 'gi')
+  return html.replace(link, '$1')
+}
+
+function render(markdown: string, repo: Repo, privateRepo = false): string {
   const marked = new Marked({ gfm: true, breaks: false })
 
   marked.use({
@@ -203,7 +215,7 @@ function render(markdown: string, repo: Repo): string {
     }
   )
 
-  return stripReadmeFigures(sanitizeHtml(html, {
+  const clean = stripReadmeFigures(sanitizeHtml(html, {
     allowedTags: [
       'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'a', 'ul', 'ol', 'li', 'blockquote', 'code', 'pre',
       'em', 'strong', 'del', 'hr', 'br', 'table', 'thead', 'tbody', 'tr', 'th', 'td',
@@ -226,6 +238,8 @@ function render(markdown: string, repo: Repo): string {
           : { tagName, attribs: { ...attribs, target: '_blank', rel: 'noreferrer noopener' } },
     },
   }))
+
+  return privateRepo ? stripPrivateRepoLinks(clean, repo) : clean
 }
 
 /**
@@ -353,7 +367,7 @@ async function main() {
           : ([...sources.keys()][0] as Locale)
 
       const markdown = sources.get(sourceLocale) as string
-      const html = render(stripRedundantHeader(markdown), repo)
+      const html = render(stripRedundantHeader(markdown), repo, app.repoPrivate === true)
 
       await writeFile(
         resolve(OUT_DIR, `${app.id}.${locale}.json`),

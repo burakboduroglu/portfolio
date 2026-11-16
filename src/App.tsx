@@ -117,7 +117,7 @@ function App() {
         <HomePage />
       ) : (
         <>
-          <header className='site-navbar' role='banner'>
+          <header className='site-navbar'>
             <div className='site-rail'>
               <div className='page-top'>
                 <span />

@@ -10,7 +10,7 @@
   -webkit-font-smoothing: antialiased;
   --text: #37352f;
   --muted: #6f6a62;
-  --link: #c76f68;
+  --link: #a8544e;
   --line: #e6e4df;
   --bg: #ffffff;
   --card: #ffffff;
@@ -66,7 +66,7 @@ a {
 }
 
 a:hover {
-  color: #a75550;
+  color: #8f423d;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1365,7 +1365,7 @@ blockquote {
 
 .developer-profiles-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
   margin: 0;
   padding: 0;
@@ -1475,11 +1475,6 @@ blockquote {
 .developer-profile-card[data-platform='figma']:hover .developer-profile-icon {
   color: #f24e1e;
   background: rgba(242, 78, 30, 0.12);
-}
-
-.developer-profile-card[data-platform='framer']:hover .developer-profile-icon {
-  color: #0099ff;
-  background: rgba(0, 153, 255, 0.12);
 }
 
 .developer-profile-card[data-platform='gdev']:hover .developer-profile-icon {

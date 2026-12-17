@@ -66,9 +66,9 @@ export const screenshots: Partial<Record<AppId, Screenshot[]>> = {
       de: 'Tezgahım-Anmeldeseite neben der Übersicht: Bestellungen, Lager und Umsatzberichte in einem Panel',
     }),
     shot('bdash', 'dashboard', 1440, 742, {
-      en: 'Tezgahım dashboard overview with business names, figures and chart values obscured',
-      tr: 'İşletme adları, tutarlar ve grafik değerleri bulanıklaştırılmış Tezgahım genel bakış paneli',
-      de: 'Tezgahım-Dashboard mit unkenntlich gemachten Firmennamen, Beträgen und Diagrammwerten',
+      en: 'Tezgahım dashboard overview with sample data: revenue, cost, net profit, raw materials and a six-month revenue trend',
+      tr: 'Örnek verilerle Tezgahım genel bakış paneli: ciro, maliyet, net kâr, hammadde ve son 6 aylık ciro trendi',
+      de: 'Tezgahım-Dashboard mit Beispieldaten: Umsatz, Kosten, Nettogewinn, Rohmaterial und sechsmonatiger Umsatztrend',
     }),
   ],
   skadi: [

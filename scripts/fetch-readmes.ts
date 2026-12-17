@@ -32,6 +32,14 @@ const BASE_LOCALE: Locale = 'en'
  */
 const README_BRANCH: Partial<Record<AppId, { branch: string; localDir: string }>> = {}
 
+/**
+ * Repos that do not follow the README.md = English convention. Tezgahım keeps
+ * its Turkish README in README.md and the English one in README.en.md.
+ */
+const README_FILES: Partial<Record<AppId, Partial<Record<Locale, string>>>> = {
+  bdash: { en: 'README.en.md', tr: 'README.md' },
+}
+
 type Repo = { owner: string; name: string; branch: string }
 
 function parseRepo(url: string): Omit<Repo, 'branch'> | null {
@@ -66,7 +74,12 @@ async function readmeNames(repo: Omit<Repo, 'branch'>, ref?: string): Promise<st
   return (entries ?? []).filter((entry) => entry.type === 'file').map((entry) => entry.name)
 }
 
-function pickReadme(names: string[], locale: Locale): string | null {
+function pickReadme(names: string[], locale: Locale, appId?: AppId): string | null {
+  const fixed = appId ? README_FILES[appId]?.[locale] : undefined
+  if (fixed) {
+    return names.find((name) => name.toLowerCase() === fixed.toLowerCase()) ?? null
+  }
+
   const wanted =
     locale === BASE_LOCALE ? /^readme\.md$/i : new RegExp(`^readme\\.${locale}\\.md$`, 'i')
   return names.find((name) => wanted.test(name)) ?? null
@@ -335,14 +348,14 @@ async function main() {
     if (localRoot) {
       const names = await readdir(localRoot)
       for (const locale of LOCALES) {
-        const file = pickReadme(names, locale)
+        const file = pickReadme(names, locale, app.id)
         if (!file) continue
         sources.set(locale, await readFile(resolve(localRoot, file), 'utf8'))
       }
     } else {
       const names = await readmeNames(parsed, override ? branch : undefined)
       for (const locale of LOCALES) {
-        const file = pickReadme(names, locale)
+        const file = pickReadme(names, locale, app.id)
         if (!file) continue
         const raw = await fetchRaw(repo, file)
         if (raw) {

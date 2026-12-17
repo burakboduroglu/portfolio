@@ -29,7 +29,7 @@ const apps: AppMeta[] = [
     categoryKey: 'web',
     categoryKeys: ['web', 'productivity'],
     title: 'Tezgahım',
-    repo: 'https://github.com/burakboduroglu/bdash',
+    repo: 'https://github.com/burakboduroglu/tezgahim',
     repoPrivate: true,
     link: 'https://tezgahim.burakboduroglu.com.tr',
     icon: 'T',

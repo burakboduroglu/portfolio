@@ -32,6 +32,37 @@ const BASE_LOCALE: Locale = 'en'
  */
 const README_BRANCH: Partial<Record<AppId, { branch: string; localDir: string }>> = {}
 
+/**
+ * A private repo's README is written for its developers (env vars, deploy steps,
+ * internals). For these projects only the listed top-level sections are published;
+ * names are matched case-insensitively across the README translations.
+ */
+const PUBLIC_SECTIONS: Partial<Record<AppId, string[]>> = {
+  bdash: ['overview', 'features', 'tech stack', 'genel bakış', 'özellikler', 'teknoloji'],
+}
+
+function keepPublicSections(markdown: string, sections: string[]): string {
+  const allowed = new Set(sections.map((name) => name.toLowerCase()))
+  const out: string[] = []
+  let inFence = false
+  let keep = true
+
+  for (const line of markdown.split('\n')) {
+    if (line.trimStart().startsWith('```')) {
+      inFence = !inFence
+    }
+    const heading = !inFence ? /^##\s+(.+?)\s*$/.exec(line) : null
+    if (heading) {
+      keep = allowed.has(heading[1].toLowerCase())
+    }
+    if (keep) {
+      out.push(line)
+    }
+  }
+
+  return out.join('\n')
+}
+
 type Repo = { owner: string; name: string; branch: string }
 
 function parseRepo(url: string): Omit<Repo, 'branch'> | null {
@@ -367,7 +398,9 @@ async function main() {
           : ([...sources.keys()][0] as Locale)
 
       const markdown = sources.get(sourceLocale) as string
-      const html = render(stripRedundantHeader(markdown), repo, app.repoPrivate === true)
+      const publicSections = PUBLIC_SECTIONS[app.id]
+      const body = publicSections ? keepPublicSections(markdown, publicSections) : markdown
+      const html = render(stripRedundantHeader(body), repo, app.repoPrivate === true)
 
       await writeFile(
         resolve(OUT_DIR, `${app.id}.${locale}.json`),

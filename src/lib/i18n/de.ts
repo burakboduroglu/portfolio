@@ -226,14 +226,14 @@ const de = {
       category: 'SaaS',
       subtitle: 'Verwaltungsplattform für Unternehmen',
       description:
-        'BDash bündelt Produkte, Bestand, Kosten, Kunden und Bestellungen in einem einzigen Dashboard. Gebaut dafür, dass Unternehmen ihr Tagesgeschäft im Griff behalten, ohne sich zu verzetteln.',
+        'Tezgahım bündelt Produkte, Bestand, Kosten, Kunden und Bestellungen in einem einzigen Dashboard. Gebaut dafür, dass Unternehmen ihr Tagesgeschäft im Griff behalten, ohne sich zu verzetteln.',
       stack: 'TypeScript',
       platform: 'Web',
       price: 'Privat',
       action: 'Ansehen',
       heroTitle: 'Das ganze Unternehmen an einem Ort.',
       heroText:
-        'Mit BDash behältst du das Tagesgeschäft über ein einziges Web-Dashboard im Blick.',
+        'Mit Tezgahım behältst du das Tagesgeschäft über ein einziges Web-Dashboard im Blick.',
     },
     'social-web': {
       category: 'Soziale Plattform',

@@ -849,10 +849,6 @@ blockquote {
   max-height: 82%;
 }
 
-.store-app-icon.bdash.logo-wide img {
-  width: 84%;
-}
-
 /* These supplied wordmarks use dark ink, so keep their shared tile light. */
 .store-app-icon.rose.has-logo,
 .store-app-icon.golden.has-logo {

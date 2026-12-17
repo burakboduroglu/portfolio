@@ -61,14 +61,14 @@ export const screenshots: Partial<Record<AppId, Screenshot[]>> = {
   ],
   bdash: [
     shot('bdash', 'login', 1440, 900, {
-      en: 'BDash sign-in page beside the pitch: orders, stock and revenue reports in one panel',
-      tr: 'BDash giriş sayfası ve yanında tanıtım: siparişler, stok ve ciro raporları tek panelde',
-      de: 'BDash-Anmeldeseite neben der Übersicht: Bestellungen, Lager und Umsatzberichte in einem Panel',
+      en: 'Tezgahım sign-in page beside the pitch: orders, stock and revenue reports in one panel',
+      tr: 'Tezgahım giriş sayfası ve yanında tanıtım: siparişler, stok ve ciro raporları tek panelde',
+      de: 'Tezgahım-Anmeldeseite neben der Übersicht: Bestellungen, Lager und Umsatzberichte in einem Panel',
     }),
     shot('bdash', 'dashboard', 1440, 742, {
-      en: 'BDash dashboard overview with business names, figures and chart values obscured',
-      tr: 'İşletme adları, tutarlar ve grafik değerleri bulanıklaştırılmış BDash genel bakış paneli',
-      de: 'BDash-Dashboard mit unkenntlich gemachten Firmennamen, Beträgen und Diagrammwerten',
+      en: 'Tezgahım dashboard overview with business names, figures and chart values obscured',
+      tr: 'İşletme adları, tutarlar ve grafik değerleri bulanıklaştırılmış Tezgahım genel bakış paneli',
+      de: 'Tezgahım-Dashboard mit unkenntlich gemachten Firmennamen, Beträgen und Diagrammwerten',
     }),
   ],
   skadi: [

@@ -226,14 +226,14 @@ const tr = {
       category: 'SaaS',
       subtitle: 'İşletmeler için yönetim paneli',
       description:
-        'BDash; ürün, stok, maliyet, müşteri ve sipariş takibini tek panelde toplar. Küçük ekiplerin günlük işlerini gereksiz karmaşaya girmeden takip edebilmesi için tasarlandı.',
+        'Tezgahım; ürün, stok, maliyet, müşteri ve sipariş takibini tek panelde toplar. Küçük ekiplerin günlük işlerini gereksiz karmaşaya girmeden takip edebilmesi için tasarlandı.',
       stack: 'TypeScript',
       platform: 'Web',
       price: 'Özel',
       action: 'Görüntüle',
       heroTitle: 'İşletmenin tamamı tek yerde.',
       heroText:
-        'BDash ile işletmenin günlük operasyonlarını tek bir web panelinden takip edersin.',
+        'Tezgahım ile işletmenin günlük operasyonlarını tek bir web panelinden takip edersin.',
     },
     'social-web': {
       category: 'Sosyal Platform',

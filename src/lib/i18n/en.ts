@@ -226,14 +226,14 @@ const en = {
       category: 'SaaS',
       subtitle: 'Management platform for businesses',
       description:
-        'BDash pulls products, stock, costs, customers and orders into a single dashboard. It’s built to help businesses stay on top of the day-to-day without the usual clutter.',
+        'Tezgahım pulls products, stock, costs, customers and orders into a single dashboard. It’s built to help businesses stay on top of the day-to-day without the usual clutter.',
       stack: 'TypeScript',
       platform: 'Web',
       price: 'Private',
       action: 'View',
       heroTitle: 'The whole business in one place.',
       heroText:
-        'BDash lets you keep an eye on day-to-day operations from a single web dashboard.',
+        'Tezgahım lets you keep an eye on day-to-day operations from a single web dashboard.',
     },
     'social-web': {
       category: 'Social Platform',

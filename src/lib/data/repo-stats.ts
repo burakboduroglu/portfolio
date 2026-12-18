@@ -12,7 +12,7 @@ export const repoStats: Partial<Record<AppId, { stars: number; forks: number }>>
     "forks": 0
   },
   "social-web": {
-    "stars": 1,
+    "stars": 2,
     "forks": 0
   },
   "portkill": {

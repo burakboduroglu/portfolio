@@ -11,9 +11,10 @@ name: Sync data
 # `bun run readmes` is deliberately not here: it stamps every README with the
 # run date, so it would commit every week even with no real change.
 #
-# main is protected, so the result cannot be pushed there directly. A pull request
-# opened with GITHUB_TOKEN does not trigger CI, so the required check is started
-# explicitly with workflow_dispatch. Opening it needs the repository setting
+# main is protected, so the result cannot be pushed there directly. CI on a pull
+# request opened with GITHUB_TOKEN waits for "Approve and run" on the PR page; a
+# workflow_dispatch run does not count for the required check. Opening the pull
+# request needs the repository setting
 # "Allow GitHub Actions to create and approve pull requests".
 
 on:
@@ -23,7 +24,6 @@ on:
 
 permissions:
   contents: write
-  actions: write
   pull-requests: write
 
 concurrency:
@@ -75,7 +75,5 @@ jobs:
           if [ -z "$(gh pr list --head "$BRANCH" --base main --state open --json number --jq '.[].number')" ]; then
             gh pr create --base main --head "$BRANCH" \
               --title "chore(data): sync star counts and articles" \
-              --body "Weekly refresh from \`bun run sync\`. Merging deploys the site."
+              --body "Weekly refresh from \`bun run sync\`. Click **Approve and run** to start CI, then merge; merging deploys the site."
           fi
-
-          gh workflow run ci.yml --ref "$BRANCH"

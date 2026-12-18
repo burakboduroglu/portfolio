@@ -60,7 +60,7 @@ export const screenshots: Partial<Record<AppId, Screenshot[]>> = {
     }),
   ],
   bdash: [
-    shot('bdash', 'login', 1440, 900, {
+    shot('bdash', 'login', 1200, 750, {
       en: 'Tezgahım sign-in page beside the pitch: orders, stock and revenue reports in one panel',
       tr: 'Tezgahım giriş sayfası ve yanında tanıtım: siparişler, stok ve ciro raporları tek panelde',
       de: 'Tezgahım-Anmeldeseite neben der Übersicht: Bestellungen, Lager und Umsatzberichte in einem Panel',

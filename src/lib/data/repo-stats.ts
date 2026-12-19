@@ -35,6 +35,10 @@ export const repoStats: Partial<Record<AppId, { stars: number; forks: number }>>
     "stars": 2,
     "forks": 0
   },
+  "office-web-icons": {
+    "stars": 1,
+    "forks": 0
+  },
   "penote": {
     "stars": 30,
     "forks": 2

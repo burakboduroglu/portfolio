@@ -110,6 +110,23 @@ const apps: AppMeta[] = [
     ],
   },
   {
+    id: 'office-web-icons',
+    categoryKey: 'cli',
+    categoryKeys: ['cli', 'productivity'],
+    title: 'office-web-icons',
+    repo: 'https://github.com/burakboduroglu/office-web-icons',
+    link: 'https://github.com/burakboduroglu/office-web-icons/releases/latest',
+    icon: 'O',
+    logoUrl: '/logos/office-web-icons.svg',
+    accent: 'office-web-icons',
+    install: [
+      {
+        manager: 'PowerShell',
+        command: '.\\office-web-icons.exe install',
+      },
+    ],
+  },
+  {
     id: 'dizey',
     categoryKey: 'web',
     title: 'Dizey',

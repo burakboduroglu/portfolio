@@ -33,6 +33,10 @@ export const readmeManifest: Partial<Record<AppId, Locale[]>> = {
   "macshelf": [
     "en"
   ],
+  "office-web-icons": [
+    "tr",
+    "en"
+  ],
   "penote": [
     "en"
   ],

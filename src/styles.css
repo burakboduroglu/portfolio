@@ -725,6 +725,13 @@ blockquote {
     linear-gradient(135deg, #05130b, #12311d 52%, #06150b);
 }
 
+.store-app-icon.office-web-icons,
+.project-hero.office-web-icons {
+  --accent-plate:
+    radial-gradient(circle at 24% 18%, rgba(199, 111, 104, 0.28), transparent 26px),
+    linear-gradient(135deg, #150a08, #3a1c18 55%, #150a08);
+}
+
 .store-app-icon.penote,
 .project-hero.penote {
   --accent-plate:

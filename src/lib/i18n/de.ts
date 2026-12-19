@@ -209,6 +209,19 @@ const de = {
       heroText:
         'Sieh nach, welcher Prozess einen Port belegt, prüfe ihn, bevor du ein Signal sendest, und stoppe ihn dann: im Terminal oder in einer lokalen Web-UI.',
     },
+    'office-web-icons': {
+      category: 'CLI-App',
+      subtitle: "Echte Office-Symbole unter Windows, ohne Office",
+      description:
+        "Ein Windows-Tool ohne Abhängigkeiten, das .docx-, .xlsx- und .pptx-Dateien die Symbole von Word, Excel und PowerPoint gibt, dem Rechtsklick-Menü Neu die Einträge Word, Excel und PowerPoint (Web) hinzufügt und Dateien im Browser öffnet. Nur pro Benutzer, ohne Installer und ohne Administratorrechte.",
+      stack: 'Rust',
+      platform: 'Windows 10 / 11',
+      price: 'Kostenlos',
+      action: 'Laden',
+      heroTitle: "Office-Dateien, die wie Office aussehen.",
+      heroText:
+        "Ein Befehl registriert Symbole, Browser-Handler und Menüeinträge für den aktuellen Benutzer; die Deinstallation entfernt alles. Release-Builds enthalten Prüfsummen und Build-Provenienz.",
+    },
     penote: {
       category: 'CLI / DevTool',
       subtitle: 'Programmiernotizen für Menschen und Agenten',

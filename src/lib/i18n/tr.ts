@@ -209,6 +209,19 @@ const tr = {
       heroText:
         'Bir portu hangi sürecin tuttuğunu gör, sinyal göndermeden önce önizle, sonra terminalden ya da yerel web arayüzünden kapat.',
     },
+    'office-web-icons': {
+      category: 'CLI Uygulaması',
+      subtitle: "Office kurmadan Windows'ta gerçek Office simgeleri",
+      description:
+        "Bağımlılığı olmayan bir Windows aracı: .docx, .xlsx ve .pptx dosyalarına Word, Excel ve PowerPoint simgelerini verir, sağ tık Yeni menüsüne Word, Excel ve PowerPoint (Web) girdilerini ekler ve dosyaları tarayıcıda açar. Yalnızca kullanıcı bazında çalışır, kurucu ya da yönetici hakkı gerekmez.",
+      stack: 'Rust',
+      platform: 'Windows 10 / 11',
+      price: 'Ücretsiz',
+      action: 'İndir',
+      heroTitle: "Office gibi görünen Office dosyaları.",
+      heroText:
+        "Tek komut, geçerli kullanıcı için simgeleri, tarayıcı işleyicisini ve Yeni menüsü girdilerini kaydeder; kaldırınca iz kalmaz. Sürüm dosyaları sağlama toplamı ve derleme kaynağı kanıtıyla gelir.",
+    },
     penote: {
       category: 'CLI / Geliştirici Aracı',
       subtitle: 'Ajanların da insanların da okuyabildiği programlama notları',

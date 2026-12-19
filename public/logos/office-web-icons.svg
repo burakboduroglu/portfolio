@@ -1,0 +1,21 @@
+<!--
+  office-web-icons mark: an Office document page with its folded corner, and a
+  globe set into it. Two inks on a dark warm plate, the same family language as
+  the portfolio mark (#150A08 plate, #F6ECE9 ink, #C76F68 accent).
+  The globe lines are cut in the page colour so they survive down to 32 px.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="office-web-icons logo">
+  <rect width="1024" height="1024" fill="#150A08"/>
+
+  <!-- Page with the top-right corner folded away -->
+  <path d="M300 148 H628 L756 276 V876 H300 Z" fill="#F6ECE9"/>
+  <!-- The fold -->
+  <path d="M628 148 V276 H756 Z" fill="#C76F68"/>
+
+  <!-- Globe -->
+  <circle cx="528" cy="598" r="160" fill="#C76F68"/>
+  <g fill="none" stroke="#F6ECE9" stroke-width="22" stroke-linecap="round">
+    <ellipse cx="528" cy="598" rx="64" ry="160"/>
+    <path d="M368 598 H688"/>
+  </g>
+</svg>

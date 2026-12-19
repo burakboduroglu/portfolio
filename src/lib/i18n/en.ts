@@ -209,6 +209,19 @@ const en = {
       heroText:
         'See which process owns a port, preview before anything is signalled, then stop it — from the terminal or a local web UI.',
     },
+    'office-web-icons': {
+      category: 'CLI App',
+      subtitle: "Real Office icons on Windows, without Office",
+      description:
+        "A zero-dependency Windows tool that gives .docx, .xlsx and .pptx files their Word, Excel and PowerPoint icons, adds Word, Excel and PowerPoint (Web) to the right-click New menu, and opens files in your browser. Per-user only, no installer, no admin rights.",
+      stack: 'Rust',
+      platform: 'Windows 10 / 11',
+      price: 'Free',
+      action: 'Get',
+      heroTitle: "Office files that look like Office.",
+      heroText:
+        "One command registers the icons, the browser handler and the New-menu entries for the current user; uninstall removes every trace. Release builds ship with checksums and build provenance.",
+    },
     penote: {
       category: 'CLI / DevTool',
       subtitle: 'Programming notes agents and humans can both read',

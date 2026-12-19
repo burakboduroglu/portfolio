@@ -12,6 +12,7 @@ export type AppId =
   | 'dizey'
   | 'portfolio'
   | 'hezarfen'
+  | 'office-web-icons'
 
 /** Language-independent structure — lives in src/lib/data/apps.ts */
 export type AppMeta = {
